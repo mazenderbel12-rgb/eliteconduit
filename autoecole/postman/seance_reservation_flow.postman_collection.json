@@ -1,0 +1,296 @@
+{
+  "info": {
+    "_postman_id": "2bc1fbbd-7798-4f4f-8d73-9f0a59440f4a",
+    "name": "AutoEcole - Reservation Seance Flow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1) Login Candidat (save token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{candidat_login}}\",\n  \"password\": \"{{candidat_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.collectionVariables.set('candidat_token', data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2) Candidat Reserve Seance (pending)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidat_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"TypeSeance\": \"code\",\n  \"DateSeance\": \"2026-03-20\",\n  \"HeureSeance\": \"10:00:00\",\n  \"Duree\": \"1h\",\n  \"Remarque\": \"Demande candidat\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/seances",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "seances"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "pm.expect(data.seance.Statut).to.eql('en_attente');",
+              "pm.collectionVariables.set('seance_confirm_id', data.seance.Id_Seance);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3) Login Moniteur (save token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{moniteur_login}}\",\n  \"password\": \"{{moniteur_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.collectionVariables.set('moniteur_token', data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4) Moniteur Confirm Seance",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{moniteur_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/seances/{{seance_confirm_id}}/confirm",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "seances",
+            "{{seance_confirm_id}}",
+            "confirm"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.expect(data.message).to.eql('Seance confirmee.');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5) Candidat Reserve Seance 2 (for refus)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidat_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"TypeSeance\": \"code\",\n  \"DateSeance\": \"2026-03-21\",\n  \"HeureSeance\": \"11:00:00\",\n  \"Duree\": \"1h\",\n  \"Remarque\": \"Demande pour test refus\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/seances",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "seances"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "pm.collectionVariables.set('seance_refuse_id', data.seance.Id_Seance);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6) Moniteur Refuse Seance",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{moniteur_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"MotifRefus\": \"Planning complet\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/seances/{{seance_refuse_id}}/refuse",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "seances",
+            "{{seance_refuse_id}}",
+            "refuse"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.expect(data.message).to.eql('Seance refusee.');"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "candidat_login",
+      "value": "candidat1"
+    },
+    {
+      "key": "candidat_password",
+      "value": "Candidat@123"
+    },
+    {
+      "key": "moniteur_login",
+      "value": "moniteur1"
+    },
+    {
+      "key": "moniteur_password",
+      "value": "Moniteur@123"
+    },
+    {
+      "key": "candidat_token",
+      "value": ""
+    },
+    {
+      "key": "moniteur_token",
+      "value": ""
+    },
+    {
+      "key": "seance_confirm_id",
+      "value": ""
+    },
+    {
+      "key": "seance_refuse_id",
+      "value": ""
+    }
+  ]
+}

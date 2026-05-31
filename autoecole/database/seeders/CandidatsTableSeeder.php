@@ -1,0 +1,44 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Candidat;
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+
+class CandidatsTableSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $data = [
+            ['Id_Candidat' => '019dcf31-f6d0-732b-b6e8-9306c05980fc', 'Id_Utilisateur' => '019dcf31-e7ce-7390-beba-b58a294136a2', 'DateNaissance' => '1986-08-10', 'DateInscription' => '2025-09-12', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f69d-70b0-9f7a-698f2de089f2'],
+            ['Id_Candidat' => '019dcf31-f6d2-71bc-9291-1bed8c8f976e', 'Id_Utilisateur' => '019dcf31-e89d-71d0-8102-601f9206f281', 'DateNaissance' => '2008-03-21', 'DateInscription' => '2026-04-22', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f69b-70e3-a25f-03389eb416ae'],
+            ['Id_Candidat' => '019dcf31-f6d7-72ed-9ea2-47343871e20b', 'Id_Utilisateur' => '019dcf31-e969-729e-9169-4c01caad3365', 'DateNaissance' => '1994-08-09', 'DateInscription' => '2026-01-01', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f6a1-7173-8a1b-f4380de9cdf7'],
+            ['Id_Candidat' => '019dcf31-f6d9-7361-b472-376f6550734e', 'Id_Utilisateur' => '019dcf31-ea31-7228-9af2-9ed9abc85125', 'DateNaissance' => '1999-05-02', 'DateInscription' => '2025-09-13', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f696-737a-bf31-9f9518ec31a2'],
+            ['Id_Candidat' => '019dcf31-f6db-716f-bc97-f5accc91128b', 'Id_Utilisateur' => '019dcf31-eaf7-703b-836d-7e33aea60d2a', 'DateNaissance' => '2000-07-11', 'DateInscription' => '2025-12-18', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f6a1-7173-8a1b-f4380de9cdf7'],
+            ['Id_Candidat' => '019dcf31-f6dd-73c7-be81-4e8167eaf3c8', 'Id_Utilisateur' => '019dcf31-ebbd-73ea-a7b6-eaebe0782b39', 'DateNaissance' => '2004-11-15', 'DateInscription' => '2025-10-29', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f696-737a-bf31-9f9518ec31a2'],
+            ['Id_Candidat' => '019dcf31-f6df-7392-95f1-2b116aa3ba91', 'Id_Utilisateur' => '019dcf31-ec80-70d1-81e2-0a86098fec1c', 'DateNaissance' => '1992-08-28', 'DateInscription' => '2025-06-16', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f6a1-7173-8a1b-f4380de9cdf7'],
+            ['Id_Candidat' => '019dcf31-f6e1-7361-af6b-6742d61be31b', 'Id_Utilisateur' => '019dcf31-ed47-71e0-9617-9532283b7407', 'DateNaissance' => '2001-02-20', 'DateInscription' => '2026-03-03', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f696-737a-bf31-9f9518ec31a2'],
+            ['Id_Candidat' => '019dcf31-f6e3-7310-8b17-0ec2df188f43', 'Id_Utilisateur' => '019dcf31-ee12-7330-baaa-b53faba4ffcd', 'DateNaissance' => '1995-06-26', 'DateInscription' => '2025-10-19', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f6a1-7173-8a1b-f4380de9cdf7'],
+            ['Id_Candidat' => '019dcf31-f6e5-70e8-9869-0ec80bbc127c', 'Id_Utilisateur' => '019dcf31-eed5-73f9-8a1e-283c93bb9990', 'DateNaissance' => '1999-04-30', 'DateInscription' => '2025-07-10', 'HeureCode' => 5, 'HeureConduite' => 0, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 0, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'nouveau', 'Id_Personnel' => '019dcf31-f6a1-7173-8a1b-f4380de9cdf7'],
+            ['Id_Candidat' => '019dcf31-f6e7-71a2-99bc-23dacdc31e88', 'Id_Utilisateur' => '019dcf31-ef99-7145-aae9-3b34b4f622f8', 'DateNaissance' => '1991-07-30', 'DateInscription' => '2026-02-21', 'HeureCode' => 10, 'HeureConduite' => 10, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 1, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'débutant', 'Id_Personnel' => '019dcf31-f698-725f-b0ec-6b8ae4f80c05'],
+            ['Id_Candidat' => '019dcf31-f6e9-714a-b4f0-345584d56bc5', 'Id_Utilisateur' => '019dcf31-f05b-72c7-b268-0bd15e3749cd', 'DateNaissance' => '2000-01-19', 'DateInscription' => '2026-01-07', 'HeureCode' => 10, 'HeureConduite' => 10, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 1, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'débutant', 'Id_Personnel' => '019dcf31-f699-736b-a65e-84cbf1960635'],
+            ['Id_Candidat' => '019dcf31-f6eb-71e5-9430-d12128b3bc60', 'Id_Utilisateur' => '019dcf31-f11d-722c-901d-cad6e0e5d60c', 'DateNaissance' => '1996-09-21', 'DateInscription' => '2026-03-20', 'HeureCode' => 10, 'HeureConduite' => 10, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 1, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'débutant', 'Id_Personnel' => '019dcf31-f69f-72e6-96cc-21a472a94052'],
+            ['Id_Candidat' => '019dcf31-f6ed-724f-8df1-111b3d600c86', 'Id_Utilisateur' => '019dcf31-f1e0-7187-b954-442bc2692ff9', 'DateNaissance' => '1996-04-30', 'DateInscription' => '2026-01-04', 'HeureCode' => 10, 'HeureConduite' => 10, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 1, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'débutant', 'Id_Personnel' => '019dcf31-f699-736b-a65e-84cbf1960635'],
+            ['Id_Candidat' => '019dcf31-f6ef-73a7-b104-57249a9a2b32', 'Id_Utilisateur' => '019dcf31-f2a2-734f-9fcf-4f52c7400dc1', 'DateNaissance' => '1989-01-18', 'DateInscription' => '2025-06-06', 'HeureCode' => 10, 'HeureConduite' => 10, 'HeureParking' => 0, 'Permis' => 0, 'CodeValide' => 1, 'ConduiteValide' => 0, 'ParkingValide' => 0, 'Niveau' => 'débutant', 'Id_Personnel' => '019dcf31-f69f-72e6-96cc-21a472a94052'],
+            ['Id_Candidat' => '019dcf31-f6f1-70c6-bc03-10609bc10c43', 'Id_Utilisateur' => '019dcf31-f364-73bd-880b-8cfab96ca0b3', 'DateNaissance' => '1999-05-13', 'DateInscription' => '2025-12-31', 'HeureCode' => 10, 'HeureConduite' => 15, 'HeureParking' => 5, 'Permis' => 0, 'CodeValide' => 1, 'ConduiteValide' => 1, 'ParkingValide' => 0, 'Niveau' => 'intermédiaire', 'Id_Personnel' => '019dcf31-f699-736b-a65e-84cbf1960635'],
+            ['Id_Candidat' => '019dcf31-f6f3-71cf-acaf-0ce62f5805c3', 'Id_Utilisateur' => '019dcf31-f427-7092-8061-06e56a7102b7', 'DateNaissance' => '1997-05-17', 'DateInscription' => '2025-05-17', 'HeureCode' => 10, 'HeureConduite' => 15, 'HeureParking' => 5, 'Permis' => 0, 'CodeValide' => 1, 'ConduiteValide' => 1, 'ParkingValide' => 0, 'Niveau' => 'intermédiaire', 'Id_Personnel' => '019dcf31-f69f-72e6-96cc-21a472a94052'],
+            ['Id_Candidat' => '019dcf31-f6f5-71df-8ace-42348ab8a7bc', 'Id_Utilisateur' => '019dcf31-f4ea-716a-b1df-60549c08213b', 'DateNaissance' => '2001-02-12', 'DateInscription' => '2025-07-18', 'HeureCode' => 10, 'HeureConduite' => 15, 'HeureParking' => 5, 'Permis' => 0, 'CodeValide' => 1, 'ConduiteValide' => 1, 'ParkingValide' => 0, 'Niveau' => 'intermédiaire', 'Id_Personnel' => '019dcf31-f699-736b-a65e-84cbf1960635'],
+            ['Id_Candidat' => '019dcf31-f6f7-734e-b402-87573161c5a9', 'Id_Utilisateur' => '019dcf31-f5b0-7037-b9ab-9b29dcbd0cba', 'DateNaissance' => '2006-04-06', 'DateInscription' => '2025-08-11', 'HeureCode' => 10, 'HeureConduite' => 15, 'HeureParking' => 5, 'Permis' => 1, 'CodeValide' => 1, 'ConduiteValide' => 1, 'ParkingValide' => 1, 'Niveau' => 'avance', 'Id_Personnel' => '019dcf31-f69f-72e6-96cc-21a472a94052'],
+            ['Id_Candidat' => '019dcf31-f6f9-73f5-b9e4-a6b7df67e7da', 'Id_Utilisateur' => '019dcf31-f673-73e4-9323-3f31776a0438', 'DateNaissance' => '1989-12-31', 'DateInscription' => '2025-07-17', 'HeureCode' => 10, 'HeureConduite' => 15, 'HeureParking' => 5, 'Permis' => 1, 'CodeValide' => 1, 'ConduiteValide' => 1, 'ParkingValide' => 1, 'Niveau' => 'avance', 'Id_Personnel' => '019dcf31-f699-736b-a65e-84cbf1960635'],
+        ];
+
+        foreach ($data as $c) {
+            Candidat::updateOrCreate(
+                ['Id_Candidat' => $c['Id_Candidat']],
+                $c
+            );
+        }
+    }
+}

@@ -1,0 +1,715 @@
+{
+  "info": {
+    "_postman_id": "0f9d509f-0f3e-4d54-b740-9f6b0f6f8a71",
+    "name": "AutoEcole - Full FormRequest Validation",
+    "description": "Tests de validation pour tous les FormRequest (auth, accounts, seances, examens, paiements, messages, notifications).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"\",\n  \"password\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.errors).to.be.an('object');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login valid (200 + save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{admin_login}}\",\n  \"password\": \"{{admin_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.token).to.be.a('string');",
+                  "pm.collectionVariables.set('token', json.token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Create candidat invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nom\": \"A\",\n  \"Prenom\": \"\",\n  \"Email\": \"bad-email\",\n  \"Telephone\": \"12\",\n  \"DateDeNaissance\": \"2035-01-01\",\n  \"Login\": \"ab\",\n  \"MotDePasse\": \"weak\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/accounts/candidat",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "candidat"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.errors).to.have.property('Email');",
+                  "pm.expect(json.errors).to.have.property('MotDePasse');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create moniteur invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nom\": \"Ali\",\n  \"Prenom\": \"Moniteur\",\n  \"Email\": \"moniteur_bad\",\n  \"Telephone\": \"abc\",\n  \"DateDeNaissance\": \"2050-01-01\",\n  \"Login\": \"mn\",\n  \"MotDePasse\": \"123\",\n  \"Id_Vehicule\": \"not-uuid\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/accounts/moniteur",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "moniteur"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.errors).to.have.property('Id_Vehicule');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create personnel code invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nom\": \"\",\n  \"Prenom\": \"\",\n  \"Email\": \"bad\",\n  \"Telephone\": \"7\",\n  \"DateDeNaissance\": \"2100-01-01\",\n  \"Login\": \"pc\",\n  \"MotDePasse\": \"pass\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/accounts/personnel-code",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "personnel-code"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.errors).to.be.an('object');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Seances",
+      "item": [
+        {
+          "name": "Store invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Id_Candidat\": \"not-uuid\",\n  \"Id_Personnel\": \"not-uuid\",\n  \"DateSeance\": \"bad-date\",\n  \"HeureSeance\": \"14:00\",\n  \"TypeSeance\": \"xxx\",\n  \"Duree\": \"1h\",\n  \"Statut\": \"en_cours\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/seances",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "seances"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.errors).to.have.property('Id_Candidat');",
+                  "pm.expect(json.errors).to.have.property('TypeSeance');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update invalid (422)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Statut\": \"en_cours\",\n  \"HeureSeance\": \"14:00\",\n  \"TypeSeance\": \"bad\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/seances/{{seance_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "seances",
+                "{{seance_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Examens",
+      "item": [
+        {
+          "name": "Store invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Id_Candidat\": \"bad\",\n  \"Id_Personnel\": \"bad\",\n  \"DateExamen\": \"bad-date\",\n  \"HeureExamen\": \"12:00\",\n  \"TypeExamen\": \"aaa\",\n  \"Resultat\": \"whatever\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/examens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "examens"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update invalid (422)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TypeExamen\": \"invalid\",\n  \"Resultat\": \"invalid\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/examens/{{examen_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "examens",
+                "{{examen_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Paiements",
+      "item": [
+        {
+          "name": "Store invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Id_Candidat\": \"bad\",\n  \"Id_Personnel\": \"bad\",\n  \"Montant\": -50,\n  \"Date_Paiement\": \"bad-date\",\n  \"Statut\": \"unknown\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/paiements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "paiements"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update invalid (422)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Montant\": -1,\n  \"Statut\": \"bad\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/paiements/{{paiement_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "paiements",
+                "{{paiement_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Store invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Id_Destinataire\": \"bad-uuid\",\n  \"Contenu\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "messages"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update invalid (422)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Id_Destinataire\": \"bad\",\n  \"EstLu\": \"abc\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/{{message_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "messages",
+                "{{message_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Store invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Id_Utilisateur\": \"bad\",\n  \"TypeNotification\": \"\",\n  \"Message\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update invalid (422)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"DateCreation\": \"not-date\",\n  \"EstLue\": \"abc\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notifications/{{notification_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "{{notification_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "admin_login",
+      "value": "admin"
+    },
+    {
+      "key": "admin_password",
+      "value": "Admin@123"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "seance_id",
+      "value": "PUT_UUID_HERE"
+    },
+    {
+      "key": "examen_id",
+      "value": "PUT_UUID_HERE"
+    },
+    {
+      "key": "paiement_id",
+      "value": "PUT_UUID_HERE"
+    },
+    {
+      "key": "message_id",
+      "value": "PUT_UUID_HERE"
+    },
+    {
+      "key": "notification_id",
+      "value": "PUT_UUID_HERE"
+    }
+  ]
+}

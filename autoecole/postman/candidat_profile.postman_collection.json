@@ -1,0 +1,213 @@
+{
+  "info": {
+    "_postman_id": "3d6f2a95-71e7-4ca8-a6d8-b8b4db2f3f9f",
+    "name": "AutoEcole - Candidat Profile",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login Candidat (save token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{candidat_login}}\",\n  \"password\": \"{{candidat_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.expect(data.token).to.be.a('string');",
+              "pm.collectionVariables.set('candidat_token', data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Show Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidat_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/candidat/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "candidat",
+            "profile"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.expect(data).to.have.property('utilisateur');",
+              "pm.expect(data).to.have.property('candidat');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidat_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Nom\": \"Ali\",\n  \"Prenom\": \"Ben Salah\",\n  \"Email\": \"{{candidat_new_email}}\",\n  \"Telephone\": \"+21622111222\",\n  \"DateDeNaissance\": \"1999-05-10\",\n  \"Login\": \"{{candidat_new_login}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/candidat/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "candidat",
+            "profile"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const now = Date.now();",
+              "pm.collectionVariables.set('candidat_new_email', `candidat_profile_${now}@mail.com`);",
+              "pm.collectionVariables.set('candidat_new_login', `candidat_profile_${now}`);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Change Password",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidat_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"current_password\": \"{{candidat_password}}\",\n  \"new_password\": \"{{candidat_new_password}}\",\n  \"new_password_confirmation\": \"{{candidat_new_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/candidat/profile/password",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "candidat",
+            "profile",
+            "password"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "candidat_login",
+      "value": "candidat1"
+    },
+    {
+      "key": "candidat_password",
+      "value": "Candidat@123"
+    },
+    {
+      "key": "candidat_token",
+      "value": ""
+    },
+    {
+      "key": "candidat_new_email",
+      "value": ""
+    },
+    {
+      "key": "candidat_new_login",
+      "value": ""
+    },
+    {
+      "key": "candidat_new_password",
+      "value": "NewPass@123"
+    }
+  ]
+}

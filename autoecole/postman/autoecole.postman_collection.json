@@ -1,0 +1,190 @@
+﻿{
+  "info": {
+    "_postman_id": "b5e9ab9f-05aa-44f8-a6a8-8dd5f4feaa31",
+    "name": "AutoEcole API - Workflow Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "login", "value": "admin" },
+    { "key": "password", "value": "password" },
+    { "key": "candidat_id", "value": "1" },
+    { "key": "personnel_id", "value": "2" },
+    { "key": "examen_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "01 Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.token) pm.collectionVariables.set('token', j.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Candidat - Show (initial)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/candidats/{{candidat_id}}"
+      }
+    },
+    {
+      "name": "03 Seance - Try Conduite Before Code (must 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/seances",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Id_Candidat\": {{candidat_id}},\n  \"Id_Personnel\": {{personnel_id}},\n  \"DateSeance\": \"2026-03-01\",\n  \"HeureSeance\": \"09:00:00\",\n  \"TypeSeance\": \"conduite\",\n  \"Duree\": \"2h\",\n  \"Statut\": \"termine\",\n  \"Remarque\": \"test rule\"\n}"
+        }
+      }
+    },
+    {
+      "name": "04 Seance - Code",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/seances",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Id_Candidat\": {{candidat_id}},\n  \"Id_Personnel\": {{personnel_id}},\n  \"DateSeance\": \"2026-03-01\",\n  \"HeureSeance\": \"10:00:00\",\n  \"TypeSeance\": \"code\",\n  \"Duree\": \"3h\",\n  \"Statut\": \"termine\",\n  \"Remarque\": \"heures code\"\n}"
+        }
+      }
+    },
+    {
+      "name": "05 Examen - Code Reussi",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/examens",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Id_Candidat\": {{candidat_id}},\n  \"Id_Personnel\": {{personnel_id}},\n  \"DateExamen\": \"2026-03-02\",\n  \"HeureExamen\": \"09:00:00\",\n  \"TypeExamen\": \"code\",\n  \"Lieu\": \"Centre Tunis\",\n  \"Resultat\": \"reussi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "06 Seance - Conduite",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/seances",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Id_Candidat\": {{candidat_id}},\n  \"Id_Personnel\": {{personnel_id}},\n  \"DateSeance\": \"2026-03-03\",\n  \"HeureSeance\": \"10:00:00\",\n  \"TypeSeance\": \"conduite\",\n  \"Duree\": \"2h\",\n  \"Statut\": \"termine\",\n  \"Remarque\": \"heures conduite\"\n}"
+        }
+      }
+    },
+    {
+      "name": "07 Examen - Conduite Reussi",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/examens",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Id_Candidat\": {{candidat_id}},\n  \"Id_Personnel\": {{personnel_id}},\n  \"DateExamen\": \"2026-03-04\",\n  \"HeureExamen\": \"09:00:00\",\n  \"TypeExamen\": \"conduite\",\n  \"Lieu\": \"Centre Tunis\",\n  \"Resultat\": \"reussi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "08 Seance - Parking",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/seances",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Id_Candidat\": {{candidat_id}},\n  \"Id_Personnel\": {{personnel_id}},\n  \"DateSeance\": \"2026-03-05\",\n  \"HeureSeance\": \"10:00:00\",\n  \"TypeSeance\": \"parking\",\n  \"Duree\": \"2h\",\n  \"Statut\": \"termine\",\n  \"Remarque\": \"heures parking\"\n}"
+        }
+      }
+    },
+    {
+      "name": "09 Examen - Parking Reussi",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/examens",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Id_Candidat\": {{candidat_id}},\n  \"Id_Personnel\": {{personnel_id}},\n  \"DateExamen\": \"2026-03-06\",\n  \"HeureExamen\": \"09:00:00\",\n  \"TypeExamen\": \"parking\",\n  \"Lieu\": \"Centre Tunis\",\n  \"Resultat\": \"reussi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "10 Candidat - Show (must have Permis=1)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/candidats/{{candidat_id}}"
+      }
+    },
+    {
+      "name": "11 Auth - Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/auth/logout"
+      }
+    }
+  ]
+}

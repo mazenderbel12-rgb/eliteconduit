@@ -1,0 +1,327 @@
+{
+  "info": {
+    "_postman_id": "d6aa9c4b-3b7c-4d19-b3d4-19b51fc0f1a1",
+    "name": "AutoEcole - Email OTP Flow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1) Setup Admin (once)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Nom\": \"Admin\",\n  \"Prenom\": \"Principal\",\n  \"Email\": \"{{admin_email}}\",\n  \"Telephone\": \"+21620111222\",\n  \"DateDeNaissance\": \"1990-01-01\",\n  \"Login\": \"{{admin_login}}\",\n  \"MotDePasse\": \"{{admin_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/setup-admin",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "setup-admin"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('admin_token', json.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2) Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{admin_login}}\",\n  \"password\": \"{{admin_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('admin_token', json.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3) Create Candidat Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Nom\": \"Candidat\",\n  \"Prenom\": \"Test\",\n  \"Email\": \"{{candidat_email}}\",\n  \"Telephone\": \"+21655123456\",\n  \"DateDeNaissance\": \"2002-05-20\",\n  \"Login\": \"{{candidat_login}}\",\n  \"MotDePasse\": \"{{candidat_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/accounts/candidat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "candidat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4) Login Candidat (expect Email non verifie)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{candidat_login}}\",\n  \"password\": \"{{candidat_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5) Request OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{candidat_login}}\",\n  \"password\": \"{{candidat_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/request-otp",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "request-otp"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.debug_otp) { pm.collectionVariables.set('otp_code', json.debug_otp); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6) Verify OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{candidat_login}}\",\n  \"otp\": \"{{otp_code}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/verify-otp",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "verify-otp"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('candidat_token', json.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7) Login Candidat (after verification)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{candidat_login}}\",\n  \"password\": \"{{candidat_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('candidat_token', json.token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8) Auth Me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{candidat_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/me",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "admin_login",
+      "value": "admin1"
+    },
+    {
+      "key": "admin_password",
+      "value": "Admin@123"
+    },
+    {
+      "key": "admin_email",
+      "value": "admin@example.com"
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "candidat_login",
+      "value": "candidat_otp_1"
+    },
+    {
+      "key": "candidat_password",
+      "value": "Candidat@123"
+    },
+    {
+      "key": "candidat_email",
+      "value": "candidat.otp@example.com"
+    },
+    {
+      "key": "otp_code",
+      "value": ""
+    },
+    {
+      "key": "candidat_token",
+      "value": ""
+    }
+  ]
+}
